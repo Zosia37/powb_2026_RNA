@@ -46,7 +46,6 @@ process filterReads{
                  --cut_tail
         """
 }
-}
 
 workflow{
     main:
@@ -60,6 +59,15 @@ workflow{
                 reads2: file(path.toString().replace('_R1.', '_R2.'))
             )
         }.view()
+        filtered_ch = filterReads(reads_ch)
         
+        publish:
+            reports = filtered_ch.flatMap{r ->r.reports}
+}
+
+output{
+    reports{
+        path{f-> f >> 'reports/'}
+    }
 }
 
