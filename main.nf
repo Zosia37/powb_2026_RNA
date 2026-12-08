@@ -181,7 +181,7 @@ workflow{
 
 output {
     reports {
-        path 'reports'
+        path '.'
     }
     numreads {
         path '.'
