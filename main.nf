@@ -67,6 +67,24 @@ process salmonQuant{
         """
 }
 
+process salmonQuantMerge {
+ 
+    conda "${projectDir}/envs/powb-salmon.yml"
+ 
+    input:
+        quantDirs: List<Path>
+ 
+    output:
+        file('numreads_merged.tsv')
+ 
+    script:
+        """salmon quantmerge --quants ${quantDirs.join(' ')} \\
+                             --names  ${quantDirs.join(' ')} \\
+                             --column NumReads \\
+                             --output numreads_merged.tsv
+        """
+}
+
 
 workflow{
     main:
@@ -92,15 +110,22 @@ workflow{
             )
         }
         
-        quantDirs_ch = salmonQuant(params.libType, indexDir_ch, freads_ch ).view()
+        quantDirs_ch = salmonQuant(params.libType, indexDir_ch, freads_ch ).collect().map{ paths ->
+            paths.sort{ path -> path.simpleName} }
+            
+        numReadsMerged_ch = salmonQuantMerge(quantDirs_ch).view()
 
     publish:
         reports = reports_ch
+        numreads = numReadsMerged_ch
 }
 
 output {
     reports {
         path 'reports'
+    }
+    numreads {
+        path '.'
     }
 }
 
