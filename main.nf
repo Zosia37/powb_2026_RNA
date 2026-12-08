@@ -118,6 +118,24 @@ process calculateDGE {
         template "${projectDir}/bin/dge.r"
 }
 
+process plotResults {
+
+    conda "${projectDir}/envs/powb-python.yml"
+
+    input:
+        alpha:     Float
+        lfcCutOff: Float
+        dgeTable:  Path
+
+    output:
+        file('dgeplot.png')
+
+    script:
+        template "${projectDir}/bin/dgeplot.py"
+}
+
+
+
 
 workflow{
     main:
@@ -151,11 +169,14 @@ workflow{
         metadata_ch = quantMetadata(params.repNameRegex, params.groupNameRegex, quantDirs_ch )
         
         dge_ch = calculateDGE(params.alpha, params.refGroup, metadata_ch, quantDirs_ch )
+        
+        plot_ch = plotResults( params.alpha, params.lfcCutOff, dge_ch )
 
     publish:
         reports = reports_ch
         numreads = numReadsMerged_ch
         dge      = dge_ch
+        plot     = plot_ch
 }
 
 output {
@@ -166,6 +187,9 @@ output {
         path '.'
     }
     dge {
+        path '.'
+    }
+    plot {
         path '.'
     }
 }
