@@ -85,6 +85,28 @@ process salmonQuantMerge {
         """
 }
 
+process quantMetadata {
+ 
+    input:
+        repNameRegex:   String
+        groupNameRegex: String
+        quantDirs:      List<Path>
+ 
+    output:
+        file('quant_metadata.tsv')
+ 
+    exec:
+        def metadata = task.workDir.resolve('quant_metadata.tsv')
+        metadata << 'groupName\trepName\tquantDir\n'
+        quantDirs.each { path ->
+            def repName   = (path.simpleName =~ repNameRegex)[0][1]
+            def groupName = (path.simpleName =~ groupNameRegex)[0][1]
+            metadata << "${groupName}\t${repName}\t${path.name}\n"
+        }
+}
+
+
+
 
 workflow{
     main:
@@ -113,7 +135,9 @@ workflow{
         quantDirs_ch = salmonQuant(params.libType, indexDir_ch, freads_ch ).collect().map{ paths ->
             paths.sort{ path -> path.simpleName} }
             
-        numReadsMerged_ch = salmonQuantMerge(quantDirs_ch).view()
+        numReadsMerged_ch = salmonQuantMerge(quantDirs_ch)
+        
+        metadata_ch = quantMetadata(params.repNameRegex, params.groupNameRegex, quantDirs_ch ).view()
 
     publish:
         reports = reports_ch
