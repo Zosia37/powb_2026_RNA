@@ -1,0 +1,6 @@
+work/
+results/
+reports/
+.nextflow/
+.nextflow.log*
+*.fastq.gz
