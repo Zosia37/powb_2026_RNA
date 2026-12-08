@@ -1,7 +1,6 @@
 # Potok RNA-seq: różnicowa ekspresja genów *Staphylococcus aureus* (Nextflow)
 
-**Anastasiya Pautarak i Zofia Sikorska**  
-Potoki obliczeniowe w bioinformatyce (WBT-BINF2-1.15), Uniwersytet Jagielloński, 2025/2026
+**Anastasiya Pautarak i Zofia Sikorska** 
 
 Potok Nextflow do analizy różnicowej ekspresji genów (DGE) z sparowanych odczytów RNA-seq. Porównuje mutanta (`mt`) ze szczepem dzikim (`wt`) *S. aureus* RN4220 w fazie wzrostu logarytmicznego, po 3 powtórzenia biologiczne w każdej grupie.
 
