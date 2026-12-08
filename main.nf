@@ -105,7 +105,18 @@ process quantMetadata {
         }
 }
 
-
+process calculateDGE {
+    conda "${projectDir}/envs/powb-deseq2.yml"
+    input:
+        alpha: Float
+        refGroup: String
+        metadata: Path
+        quantDirs: List<Path>
+    output:
+        file('dge.tsv')
+    script:
+        template "${projectDir}/bin/dge.r"
+}
 
 
 workflow{
@@ -137,11 +148,14 @@ workflow{
             
         numReadsMerged_ch = salmonQuantMerge(quantDirs_ch)
         
-        metadata_ch = quantMetadata(params.repNameRegex, params.groupNameRegex, quantDirs_ch ).view()
+        metadata_ch = quantMetadata(params.repNameRegex, params.groupNameRegex, quantDirs_ch )
+        
+        dge_ch = calculateDGE(params.alpha, params.refGroup, metadata_ch, quantDirs_ch )
 
     publish:
         reports = reports_ch
         numreads = numReadsMerged_ch
+        dge      = dge_ch
 }
 
 output {
@@ -149,6 +163,9 @@ output {
         path 'reports'
     }
     numreads {
+        path '.'
+    }
+    dge {
         path '.'
     }
 }
