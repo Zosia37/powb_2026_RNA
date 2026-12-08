@@ -26,8 +26,8 @@ process filterReads{
     output:
         record(
             repName: repName,
-            freads1: file("freads/${repName}_R1.fastq.gz")
-            freads2: file("freads/${repName}_R2.fastq.gz")
+            freads1: file("freads/${repName}_R1.fastq.gz"),
+            freads2: file("freads/${repName}_R2.fastq.gz"),
             reports: files("reports/${repName}.{html,json}")
          )
     script:
