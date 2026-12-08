@@ -71,7 +71,7 @@ nextflow run main.nf -resume --maxCpus 8 --alpha 0.01
 
 Sześć bibliotek zawierało razem 54,0 mln odczytów o długości 75 nt (7,8–10,0 mln na próbkę, R1 + R2). Po filtrowaniu fastp zostało 52,5 mln odczytów (97,3%). Odrzucone odczyty to głównie odczyty niskiej jakości; odczytów za krótkich po przycięciu było niewiele (0,1–0,3%). Odsetek zasad o jakości ≥ Q30 wzrósł po filtrowaniu do 97,1–98,3%.
 
-Biblioteki mutanta miały nieco niższą jakość niż biblioteki szczepu dzikiego: Q30 95,5–95,8% wobec 97,4–97,6% przed filtrowaniem. Po filtrowaniu zostało w nich 95,9–96,6% odczytów, a w bibliotekach szczepu dzikiego 98,1–98,4%. Różnica jest niewielka i nie wpływa na dalszą analizę, ale widać ją w raportach fastp.
+Biblioteki mutanta miały nieco niższą jakość niż biblioteki szczepu dzikiego: Q30 95,5–95,8% wobec 97,4–97,6% przed filtrowaniem. Po filtrowaniu zostało w nich 95,9–96,6% odczytów, a w bibliotekach szczepu dzikiego 98,1–98,4%.
 
 ### Różnicowa ekspresja (mt vs wt)
 
