@@ -25,7 +25,7 @@ Każdy proces ma własne środowisko Conda z wersjami przypiętymi w `envs/*.yml
 
 ## Dane wejściowe
 
-Odczyty pochodzą z serwera obliczeniowego Celsius, udostępnionego w ramach kursu, i nie są częścią repozytorium. Umieść 12 plików FASTQ w katalogu `reads/`:
+Odczyty pochodzą z serwera obliczeniowego Celsius, udostępnionego w ramach kursu, i nie są częścią repozytorium. Trzeba umieścić 12 plików FASTQ w katalogu `reads/`:
 
 ```text
 reads/rn_<grupa>_lg_<powtórzenie>_R{1,2}.fastq.gz
