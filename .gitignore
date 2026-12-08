@@ -1,5 +1,5 @@
 work/
-reports/
+/reports/
 .nextflow/
 .nextflow.log*
 *.fastq.gz
