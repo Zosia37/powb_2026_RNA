@@ -47,6 +47,27 @@ process filterReads{
         """
 }
 
+process salmonQuant{
+    conda "${projectDir}/envs/powb-salmon.yml"
+    cpus 8
+    
+    input:
+        libType: String
+        indexDir: Path
+        record(repName: String, freads1: Path, freads2: Path)
+    output:
+        file(repName)
+    script:
+        """salmon quant --threads ${task.cpus} \
+                        --libType ${libType} \
+                        --index   ${indexDir} \
+                        --mates1  ${freads1} \
+                        --mates2  ${freads2} \
+                        --output  ${repName}
+        """
+}
+
+
 workflow{
     main:
         indexDir_ch = salmonIndex( file(params.refTrans))
@@ -58,16 +79,28 @@ workflow{
                 reads1: file( path),
                 reads2: file(path.toString().replace('_R1.', '_R2.'))
             )
-        }.view()
-        filtered_ch = filterReads(reads_ch)
+        }
+        freads_ch = filterReads( reads_ch )
+
+        reports_ch = freads_ch.map { rec -> rec.reports }
+
+        freads_ch = freads_ch.map { rec ->
+            record(
+                repName: rec.repName,
+                freads1: rec.freads1,
+                freads2: rec.freads2
+            )
+        }
         
-        publish:
-            reports = filtered_ch.flatMap{r ->r.reports}
+        quantDirs_ch = salmonQuant(params.libType, indexDir_ch, freads_ch ).view()
+
+    publish:
+        reports = reports_ch
 }
 
-output{
-    reports{
-        path{f-> f >> 'reports/'}
+output {
+    reports {
+        path 'reports'
     }
 }
 
